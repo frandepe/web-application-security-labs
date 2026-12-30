@@ -1,0 +1,39 @@
+{
+  "name": "web-application-security-labs",
+  "private": true,
+  "overrides": {
+    "@prisma/config": {
+      "deepmerge-ts": "8.0.3",
+      "effect": "3.22.6"
+    }
+  },
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "generate": "prisma generate",
+    "typecheck": "tsc -p tsconfig.tests.json",
+    "lint": "eslint src tests",
+    "build": "tsc",
+    "test": "vitest run",
+    "start": "node dist/migrate.js && node dist/seed.js && node dist/server.js"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "prisma": "6.19.3",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/express": "^5",
+    "@types/jsonwebtoken": "^9",
+    "@types/node": "^22",
+    "eslint": "^10.17.0",
+    "prettier": "^3",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.50.0",
+    "vitest": "^5.1.2"
+  }
+}
